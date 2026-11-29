@@ -40,12 +40,8 @@ if (!release.published_at) {
 const baseUrl = `https://github.com/${repository}/releases/download/${release.tag_name}`;
 const assetByName = new Map(release.assets.map((asset) => [asset.name, asset]));
 
-function asset(pattern, label) {
-  const match = release.assets.find((candidate) => pattern.test(candidate.name));
-  if (!match) {
-    throw new Error(`missing ${label} asset in ${release.tag_name}`);
-  }
-  return match;
+function findAsset(pattern) {
+  return release.assets.find((candidate) => pattern.test(candidate.name)) ?? null;
 }
 
 const checksumsAsset = assetByName.get("SHA256SUMS");
@@ -70,12 +66,16 @@ function sha256(fileName) {
   return hash;
 }
 
-const windows = asset(/-setup\.exe$/i, "Windows NSIS");
-const macDmg = asset(/\.dmg$/i, "macOS DMG");
+const windows = findAsset(/-setup\.exe$/i);
+const macDmg = findAsset(/\.dmg$/i);
 const macZip = assetByName.get("ServerDesk.app.zip") ?? null;
-const linuxAppImage = asset(/\.AppImage$/i, "Linux AppImage");
-const linuxDeb = asset(/\.deb$/i, "Linux DEB");
-const linuxRpm = asset(/\.rpm$/i, "Linux RPM");
+const linuxAppImage = findAsset(/\.AppImage$/i);
+const linuxDeb = findAsset(/\.deb$/i);
+const linuxRpm = findAsset(/\.rpm$/i);
+
+if (![windows, macDmg, macZip, linuxAppImage, linuxDeb, linuxRpm].some(Boolean)) {
+  throw new Error(`release ${release.tag_name} has no installable package assets`);
+}
 
 const version = release.tag_name.replace(/^v/, "");
 
@@ -94,22 +94,30 @@ function makeAsset({ id, platform, architecture, format, source, recommended = f
 }
 
 const assets = [
-  makeAsset({
-    id: "windows-setup",
-    platform: "windows",
-    architecture: "x64",
-    format: "EXE",
-    source: windows,
-    recommended: true,
-  }),
-  makeAsset({
-    id: "macos-dmg",
-    platform: "macos",
-    architecture: "Universal",
-    format: "DMG",
-    source: macDmg,
-    recommended: true,
-  }),
+  ...(windows
+    ? [
+        makeAsset({
+          id: "windows-setup",
+          platform: "windows",
+          architecture: "x64",
+          format: "EXE",
+          source: windows,
+          recommended: true,
+        }),
+      ]
+    : []),
+  ...(macDmg
+    ? [
+        makeAsset({
+          id: "macos-dmg",
+          platform: "macos",
+          architecture: "Universal",
+          format: "DMG",
+          source: macDmg,
+          recommended: true,
+        }),
+      ]
+    : []),
   ...(macZip
     ? [
         makeAsset({
@@ -121,28 +129,40 @@ const assets = [
         }),
       ]
     : []),
-  makeAsset({
-    id: "linux-appimage",
-    platform: "linux",
-    architecture: "amd64",
-    format: "AppImage",
-    source: linuxAppImage,
-    recommended: true,
-  }),
-  makeAsset({
-    id: "linux-deb",
-    platform: "linux",
-    architecture: "amd64",
-    format: "DEB",
-    source: linuxDeb,
-  }),
-  makeAsset({
-    id: "linux-rpm",
-    platform: "linux",
-    architecture: "x86_64",
-    format: "RPM",
-    source: linuxRpm,
-  }),
+  ...(linuxAppImage
+    ? [
+        makeAsset({
+          id: "linux-appimage",
+          platform: "linux",
+          architecture: "amd64",
+          format: "AppImage",
+          source: linuxAppImage,
+          recommended: true,
+        }),
+      ]
+    : []),
+  ...(linuxDeb
+    ? [
+        makeAsset({
+          id: "linux-deb",
+          platform: "linux",
+          architecture: "amd64",
+          format: "DEB",
+          source: linuxDeb,
+        }),
+      ]
+    : []),
+  ...(linuxRpm
+    ? [
+        makeAsset({
+          id: "linux-rpm",
+          platform: "linux",
+          architecture: "x86_64",
+          format: "RPM",
+          source: linuxRpm,
+        }),
+      ]
+    : []),
 ];
 
 const output = {

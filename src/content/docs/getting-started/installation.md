@@ -11,7 +11,7 @@ ServerDesk is a desktop application. Install it on the computer you use to manag
 on the VPS.
 
 Download the current release from the [Download page](/download). The page lists the exact
-package files, sizes, architectures, SHA-256 checksums, and command-line installers.
+published package files, sizes, architectures, and SHA-256 checksums.
 
 ## Windows
 
@@ -52,24 +52,8 @@ chmod +x <downloaded-package>.AppImage
 
 ## Command-line install
 
-Linux and macOS:
-
-```bash
-curl -fsSLO https://github.com/srosthai/ServerDesk/releases/latest/download/install.sh
-less install.sh
-bash install.sh --version v0.1.1
-```
-
-Windows PowerShell:
-
-```powershell
-Invoke-WebRequest -Uri https://github.com/srosthai/ServerDesk/releases/latest/download/install.ps1 -OutFile install.ps1
-Get-Content .\install.ps1
-powershell -ExecutionPolicy Bypass -File .\install.ps1 -Version v0.1.1
-```
-
-The scripts download the matching release asset and verify it against `SHA256SUMS` before
-installing.
+The current release publishes Linux packages directly from the [Download page](/download).
+Command-line installer scripts are documented here when the current GitHub release includes them.
 
 ## Updates
 
