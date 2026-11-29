@@ -38,7 +38,7 @@ function primaryAsset(assets: ReleaseAsset[]) {
 
 export default function DownloadPlatforms({ release }: Props) {
   const [detected, setDetected] = useState<PlatformId | null>(null);
-  const isAvailable = release.status !== "draft";
+  const isAvailable = release.assets.length > 0;
 
   useEffect(() => {
     setDetected(detectPlatform());
@@ -114,7 +114,9 @@ export default function DownloadPlatforms({ release }: Props) {
                 ) : (
                   <div className="rounded-[10px] border border-rule bg-band px-4 py-3">
                     <p className="font-mono text-[0.875rem] leading-5 text-band-foreground/70">
-                      No build published for this platform yet.
+                      {release.status === "source-only"
+                        ? "No installer is published for this release."
+                        : "No build published for this platform yet."}
                     </p>
                     <a
                       href={release.notesUrl}

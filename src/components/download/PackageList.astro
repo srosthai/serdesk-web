@@ -1,6 +1,5 @@
 ---
 import { formatBytes, platformMeta, type Release } from "../../data/releases";
-import { site } from "../../data/site";
 import Container from "../layout/Container.astro";
 
 interface Props {
@@ -8,8 +7,7 @@ interface Props {
 }
 
 const { release } = Astro.props;
-const available = release.status !== "draft";
-const checksumsHref = available ? release.checksumsUrl : site.releases;
+const available = release.assets.length > 0;
 ---
 
 <section id="packages" class="section-space scroll-mt-24 border-b border-rule">
@@ -21,17 +19,23 @@ const checksumsHref = available ? release.checksumsUrl : site.releases;
         Every package, in one place.
       </h2>
     </div>
-    <a
-      href={checksumsHref}
-      target="_blank"
-      rel="noreferrer"
-      class="text-[0.875rem] font-medium text-ink underline decoration-rule underline-offset-4 hover:decoration-ink"
-    >
-      SHA-256 checksums
-    </a>
+    {
+      release.checksumsUrl ? (
+        <a
+          href={release.checksumsUrl}
+          target="_blank"
+          rel="noreferrer"
+          class="text-[0.875rem] font-medium text-ink underline decoration-rule underline-offset-4 hover:decoration-ink"
+        >
+          SHA-256 checksums
+        </a>
+      ) : null
+    }
   </div>
 
-  <div class="mt-8 grid gap-x-12 md:grid-cols-2">
+  {
+    release.assets.length > 0 ? (
+      <div class="mt-8 grid gap-x-12 md:grid-cols-2">
     {
       release.assets.map((asset) => {
         const platform = platformMeta.find((item) => item.id === asset.platform);
@@ -63,11 +67,21 @@ const checksumsHref = available ? release.checksumsUrl : site.releases;
         );
       })
     }
-  </div>
+      </div>
+    ) : (
+      <p class="mt-8 max-w-[70ch] border-t border-rule pt-5 text-[0.9375rem] leading-7 text-graphite">
+        This source-only release has no published installer packages or SHA-256 checksums. Check the
+        <a href={release.notesUrl} target="_blank" rel="noreferrer" class="text-link"> GitHub release notes</a>
+        for the publication status.
+      </p>
+    )
+  }
 
   <p class="mt-6 max-w-[72ch] text-[0.875rem] leading-6 text-graphite">
     {
-      available
+      release.status === "source-only"
+        ? "No installer or checksum links are published until a packaged release is available."
+        : available
         ? "Compare the SHA-256 value with the file you downloaded. The checksums file is the source of truth."
         : "These checksums belong to the built release candidate. They become the published values when the GitHub release is made public."
     }

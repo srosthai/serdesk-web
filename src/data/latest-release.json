@@ -1,42 +1,10 @@
 {
-  "version": "0.1.2",
+  "version": "0.1.3",
   "releaseDate": "2026-11-29",
   "publishedAt": "2026-11-29",
-  "status": "published",
-  "notesUrl": "https://github.com/srosthai/ServerDesk/releases/tag/v0.1.2",
+  "status": "source-only",
+  "notesUrl": "https://github.com/srosthai/ServerDesk/releases/tag/v0.1.3",
   "docsUrl": "/docs/getting-started/installation",
-  "checksumsUrl": "https://github.com/srosthai/ServerDesk/releases/download/v0.1.2/SHA256SUMS",
-  "assets": [
-    {
-      "id": "linux-appimage",
-      "platform": "linux",
-      "architecture": "amd64",
-      "format": "AppImage",
-      "fileName": "ServerDesk_0.1.2_amd64.AppImage",
-      "url": "https://github.com/srosthai/ServerDesk/releases/download/v0.1.2/ServerDesk_0.1.2_amd64.AppImage",
-      "sizeBytes": 100882936,
-      "sha256": "1bfdcabdc950676ceacff732f52e1f7ce6351c26779aba6a9acf0119f31750f1",
-      "recommended": true
-    },
-    {
-      "id": "linux-deb",
-      "platform": "linux",
-      "architecture": "amd64",
-      "format": "DEB",
-      "fileName": "ServerDesk_0.1.2_amd64.deb",
-      "url": "https://github.com/srosthai/ServerDesk/releases/download/v0.1.2/ServerDesk_0.1.2_amd64.deb",
-      "sizeBytes": 10192080,
-      "sha256": "33ccbb0bf49a69750b104ed2539e7b94d55609644357f01731803edc82ed99fc"
-    },
-    {
-      "id": "linux-rpm",
-      "platform": "linux",
-      "architecture": "x86_64",
-      "format": "RPM",
-      "fileName": "ServerDesk-0.1.2-1.x86_64.rpm",
-      "url": "https://github.com/srosthai/ServerDesk/releases/download/v0.1.2/ServerDesk-0.1.2-1.x86_64.rpm",
-      "sizeBytes": 10198041,
-      "sha256": "cbe7ba9ec6795940690b7be0d694f4fe08dc2e4a5850121d5a1ad020eda17705"
-    }
-  ]
+  "checksumsUrl": null,
+  "assets": []
 }

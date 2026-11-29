@@ -44,17 +44,16 @@ function findAsset(pattern) {
   return release.assets.find((candidate) => pattern.test(candidate.name)) ?? null;
 }
 
-const checksumsAsset = assetByName.get("SHA256SUMS");
-if (!checksumsAsset) {
-  throw new Error(`release ${release.tag_name} has no SHA256SUMS asset`);
-}
-
-const checksumText = await text(checksumsAsset.browser_download_url);
 const hashes = new Map();
-for (const line of checksumText.split(/\r?\n/)) {
-  const match = line.match(/^([a-f0-9]{64})\s+\*?(.+)$/i);
-  if (match) {
-    hashes.set(match[2].trim(), match[1].toLowerCase());
+const checksumsAsset = assetByName.get("SHA256SUMS");
+
+if (checksumsAsset) {
+  const checksumText = await text(checksumsAsset.browser_download_url);
+  for (const line of checksumText.split(/\r?\n/)) {
+    const match = line.match(/^([a-f0-9]{64})\s+\*?(.+)$/i);
+    if (match) {
+      hashes.set(match[2].trim(), match[1].toLowerCase());
+    }
   }
 }
 
@@ -72,9 +71,10 @@ const macZip = assetByName.get("ServerDesk.app.zip") ?? null;
 const linuxAppImage = findAsset(/\.AppImage$/i);
 const linuxDeb = findAsset(/\.deb$/i);
 const linuxRpm = findAsset(/\.rpm$/i);
+const installableAssets = [windows, macDmg, macZip, linuxAppImage, linuxDeb, linuxRpm].filter(Boolean);
 
-if (![windows, macDmg, macZip, linuxAppImage, linuxDeb, linuxRpm].some(Boolean)) {
-  throw new Error(`release ${release.tag_name} has no installable package assets`);
+if (installableAssets.length > 0 && !checksumsAsset) {
+  throw new Error(`release ${release.tag_name} has installable assets but no SHA256SUMS asset`);
 }
 
 const version = release.tag_name.replace(/^v/, "");
@@ -169,10 +169,15 @@ const output = {
   version,
   releaseDate: release.published_at.slice(0, 10),
   publishedAt: release.published_at.slice(0, 10),
-  status: release.prerelease ? "prerelease" : "published",
+  status:
+    installableAssets.length === 0
+      ? "source-only"
+      : release.prerelease
+        ? "prerelease"
+        : "published",
   notesUrl: release.html_url,
   docsUrl: "/docs/getting-started/installation",
-  checksumsUrl: `${baseUrl}/SHA256SUMS`,
+  checksumsUrl: checksumsAsset ? `${baseUrl}/SHA256SUMS` : null,
   assets,
 };
 
