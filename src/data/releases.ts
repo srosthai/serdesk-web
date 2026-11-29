@@ -2,7 +2,7 @@ import latestReleaseData from "./latest-release.json";
 
 export type PlatformId = "windows" | "macos" | "linux";
 
-export type ReleaseStatus = "draft" | "prerelease" | "published";
+export type ReleaseStatus = "draft" | "source-only" | "prerelease" | "published";
 
 export type ReleaseAsset = {
   id: string;
@@ -23,7 +23,7 @@ export type Release = {
   status: ReleaseStatus;
   notesUrl: string;
   docsUrl: string;
-  checksumsUrl: string;
+  checksumsUrl: string | null;
   assets: ReleaseAsset[];
 };
 

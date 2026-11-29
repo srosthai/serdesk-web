@@ -1,6 +1,6 @@
 # MVP Acceptance Review
 
-Date: 9 November 2026
+Date: 29 November 2026
 
 Build under review: static production build from `npm ci && npm run check && npm run build`.
 
@@ -13,7 +13,7 @@ Verified in Chrome headless against the local production preview at 1440px, 1024
 - [x] The homepage has a clear hero and download action.
 - [x] Screenshots come from the current desktop application.
 - [x] Only implemented features are described as available.
-- [x] Download links point to real published installers (v0.1.0 GitHub pre-release).
+- [x] The Download page reflects the published v0.1.3 source-only release without linking unavailable installers or checksums.
 - [x] Windows, macOS, and Linux are represented accurately.
 - [x] All pages work across mobile, tablet, and desktop widths.
 - [x] The monochrome design is consistent across the site.
@@ -40,7 +40,7 @@ Verified in Chrome headless against the local production preview at 1440px, 1024
 - Lighthouse accessibility, best practices, and SEO: 100 on home, Features, Download, About, and Documentation.
 - Axe: zero critical or serious violations across every route in light mode and dark mode.
 - Internal link audit: every internal route returns 200; every tested hash anchor exists.
-- Release link audit: all v0.1.0 Windows, macOS, Linux, and SHA256SUMS asset URLs return 200.
+- Release link audit: the v0.1.3 release page returns 200; its installer, SHA256SUMS, and latest.json asset URLs intentionally return 404 and are not linked.
 - Dialog audit: hero screenshot and all four Features screenshots open native dialogs and close with Escape.
 - Motion audit: section headings and download cards reveal on scroll; hover lifts and screenshot zoom respect reduced motion.
 - Typography audit: no rendered UI text below 14px.
@@ -53,7 +53,7 @@ Verified in Chrome headless against the local production preview at 1440px, 1024
 
 ## Accepted exceptions
 
-1. **v0.1.0 is a pre-release, not a stable release.** The Download page labels it as a pre-release and links to the published GitHub assets.
+1. **v0.1.3 is source-only, not an installer release.** The Download page links to its GitHub release notes and clearly states that installers, checksums, updater artifacts, and `latest.json` are unavailable.
 2. **The source repository has no license file.** The About page states this plainly and does not grant redistribution rights.
 3. **Cloudflare credentials are not configured in GitHub.** Add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` to deploy. The workflow emits a warning and skips the upload until then.
 4. **Screenshots show honest disconnected or empty states.** The browser preview cannot open SSH sessions. Replace them with connected-state captures when those are available without fabricating data.
@@ -62,7 +62,7 @@ Verified in Chrome headless against the local production preview at 1440px, 1024
 ## Release follow-up
 
 1. Add the Cloudflare secrets, create the Pages project, and confirm `https://serdesk.srosthai.me`.
-2. Promote the v0.1.0 GitHub pre-release to a stable release when it is ready.
+2. Publish the packaged v0.1.3 release separately when GitHub Actions runners are available again.
 3. Add a license file or update the About page if the source licensing changes.
 4. Refresh the product screenshots when connected-state captures are available.
 5. Re-run the acceptance checklist after the first stable release.

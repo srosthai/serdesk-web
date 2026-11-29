@@ -2,6 +2,7 @@
 import { Icon } from "astro-icon/components";
 import Container from "../layout/Container.astro";
 import ScrollRevealHeading from "../ui/ScrollRevealHeading.astro";
+import { latestRelease } from "../../data/releases";
 
 const privacyFacts = [
   {
@@ -121,7 +122,9 @@ const platforms = [
     </div>
 
     <p class="mt-10 max-w-[76ch] border-t border-rule pt-5 text-[0.875rem] leading-6 text-graphite">
-      Installers, checksums, and signed update manifests are available for the current release.
+      {latestRelease.status === "source-only"
+        ? "The current publication is source-only. Packaged installers, checksums, and signed update manifests will appear with the packaged release."
+        : "Installers, checksums, and signed update manifests are available for the current release."}
       Package support depends on the platform.
     </p>
   </Container>
