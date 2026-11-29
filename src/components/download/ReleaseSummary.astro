@@ -36,6 +36,22 @@ const statusLabel =
     Built for the computer you manage servers from.
   </p>
 
+  {release.summary ? (
+    <p class="mt-5 max-w-[48ch] text-[0.9375rem] leading-6 text-band-foreground/75">
+      {release.summary}
+    </p>
+  ) : null}
+
+  {release.highlights?.length ? (
+    <ul class="mt-5 space-y-2 border-t border-band-foreground/15 pt-4 text-[0.875rem] leading-5 text-band-foreground/75">
+      {release.highlights.map((highlight) => (
+        <li class="pl-4 before:mr-2 before:-ml-4 before:text-band-foreground/45 before:content-['•']">
+          {highlight}
+        </li>
+      ))}
+    </ul>
+  ) : null}
+
   <dl class="mt-7 space-y-3 border-t border-band-foreground/15 pt-4 text-[0.875rem]">
     <div class="flex items-center justify-between gap-4">
       <dt class="text-band-foreground/65">{available ? "Published" : "Build date"}</dt>

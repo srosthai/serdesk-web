@@ -84,9 +84,9 @@ export const features: Feature[] = [
     id: "database-manager",
     name: "Database Manager",
     description:
-      "Work with MySQL and PostgreSQL over the existing SSH connection, from connection profiles to table edits and SQL.",
+      "Work with MySQL and PostgreSQL through either a local direct connection or an SSH tunnel, with the selected connection mode persisted in each profile.",
     detail:
-      "Connect through a loopback SSH tunnel, browse databases and schemas, edit structure and rows, run SQL, move CSV or SQL dumps, and review health without exposing a database port.",
+      "Persisted profiles support local direct and SSH-tunneled connections. Browse databases and schemas, edit structure and rows, run SQL, move CSV or SQL dumps, review health, and migrate the local database schema through version 8.",
     status: "available",
     featured: true,
   },
