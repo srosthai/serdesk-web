@@ -24,6 +24,8 @@ export type Release = {
   notesUrl: string;
   docsUrl: string;
   checksumsUrl: string | null;
+  summary?: string;
+  highlights?: string[];
   assets: ReleaseAsset[];
 };
 

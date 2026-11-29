@@ -65,6 +65,6 @@ If the secrets are missing, the deployment workflow builds the site and skips th
 
 The implementation is tracked in the repository issues and milestones. The source specification is `ServerPilot_Website_MVP_Astro_Specification.pdf`.
 
-The final review is recorded in [`MVP_ACCEPTANCE.md`](MVP_ACCEPTANCE.md). v0.1.3 is a published source-only GitHub release; it has no installers, checksums, updater artifacts, or `latest.json`, and the Download page intentionally omits unavailable links.
+The final review is recorded in [`MVP_ACCEPTANCE.md`](MVP_ACCEPTANCE.md). v0.1.3 is a published source-only GitHub release; it has no installers, checksums, updater artifacts, or `latest.json`, and the Download page intentionally omits unavailable links. The source update documents local direct database connections alongside SSH-tunneled connections, persisted connection modes, MySQL and PostgreSQL workflows, and local schema migration through version 8.
 
 The production domain is `https://serdesk.srosthai.me`. Override it with `SITE_URL` at build time when needed.

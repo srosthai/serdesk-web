@@ -178,6 +178,18 @@ const output = {
   notesUrl: release.html_url,
   docsUrl: "/docs/getting-started/installation",
   checksumsUrl: checksumsAsset ? `${baseUrl}/SHA256SUMS` : null,
+  ...(version === "0.1.3"
+    ? {
+        summary:
+          "Source-only publication of the database management update: local direct connections, SSH-tunneled connections, persisted connection modes, and schema migration through version 8.",
+        highlights: [
+          "Local direct database connections alongside SSH-tunneled connections.",
+          "Persisted connection modes in database profiles.",
+          "MySQL and PostgreSQL connection, schema, data, SQL, dump, backup, restore, and health workflows.",
+          "Local database schema migration through version 8.",
+        ],
+      }
+    : {}),
   assets,
 };
 
