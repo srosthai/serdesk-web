@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$repo_root"
+
+step_started=$SECONDS
+printf '[orb-setup] repository: %s\n' "$repo_root"
+
+run_step() {
+  local name=$1
+  shift
+  local started=$SECONDS
+  printf '[orb-setup] %s...\n' "$name"
+  "$@"
+  printf '[orb-setup] %s complete (%ss)\n' "$name" "$((SECONDS - started))"
+}
+
+ensure_node_toolchain() {
+  local required_major
+  local current_major
+
+  required_major="$(tr -d '[:space:]' < .nvmrc)"
+  current_major="$(node --version | sed -E 's/^v([0-9]+).*/\1/')"
+
+  if [[ "$current_major" != "$required_major" ]]; then
+    if ! command -v n >/dev/null 2>&1; then
+      npm install --global --no-audit --no-fund n@10
+    fi
+    n "$required_major"
+    hash -r
+    current_major="$(node --version | sed -E 's/^v([0-9]+).*/\1/')"
+  fi
+
+  if [[ "$current_major" != "$required_major" ]]; then
+    printf '[orb-setup] expected Node %s, found %s\n' "$required_major" "$(node --version)" >&2
+    exit 1
+  fi
+
+  printf '[orb-setup] Node %s, npm %s\n' "$(node --version)" "$(npm --version)"
+}
+
+install_dependencies() {
+  local fingerprint marker
+
+  fingerprint="$(sha256sum package.json package-lock.json .nvmrc | sha256sum | awk '{print $1}')-$(node --version)"
+  marker="node_modules/.amp-dependencies-fingerprint"
+
+  if [[ -x node_modules/.bin/astro ]] && [[ -f "$marker" ]] && [[ "$(cat "$marker")" == "$fingerprint" ]]; then
+    printf '[orb-setup] dependencies already match the lockfile\n'
+    return
+  fi
+
+  npm ci --no-audit --no-fund
+  printf '%s\n' "$fingerprint" > "$marker"
+}
+
+run_step 'checking Node toolchain' ensure_node_toolchain
+run_step 'installing npm dependencies' install_dependencies
+printf '[orb-setup] setup complete (%ss total)\n' "$((SECONDS - step_started))"

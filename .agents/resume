@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$repo_root"
+
+if [[ ! -x node_modules/.bin/astro ]]; then
+  printf '[orb-resume] dependencies are missing; rerun .agents/setup\n' >&2
+  exit 1
+fi
+
+printf '[orb-resume] ready with Node %s and npm %s\n' "$(node --version)" "$(npm --version)"
