@@ -2,7 +2,7 @@
 import { Icon } from "astro-icon/components";
 import Logo from "./Logo.astro";
 import ThemeToggle from "./ThemeToggle.astro";
-import { primaryNav } from "../../data/site";
+import { primaryNav, site } from "../../data/site";
 
 const pathname = Astro.url.pathname;
 const isActive = (href: string) =>
@@ -30,7 +30,7 @@ const isActive = (href: string) =>
     <div class="hidden items-center gap-3 md:flex">
       <ThemeToggle />
       <a
-        href="https://github.com/srosthai/ServerDesk"
+         href={site.github}
         class="nav-link inline-flex items-center gap-1.5"
         target="_blank"
         rel="noreferrer"
@@ -71,7 +71,7 @@ const isActive = (href: string) =>
               ))
             }
             <a
-              href="https://github.com/srosthai/ServerDesk"
+              href={site.github}
               class="flex items-center justify-between border-b border-rule px-2 py-3 text-[0.9375rem] font-medium text-ink no-underline"
               target="_blank"
               rel="noreferrer"

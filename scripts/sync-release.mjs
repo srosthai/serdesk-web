@@ -1,7 +1,7 @@
 import { writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 
-const repository = "srosthai/ServerDesk";
+const repository = "jozen168/ServerDesk";
 const requestedVersion = process.argv[2]?.trim();
 
 const apiUrl = requestedVersion
@@ -181,12 +181,12 @@ const output = {
   ...(version === "0.1.3"
     ? {
         summary:
-          "Source-only publication of the database management update: local direct connections, SSH-tunneled connections, persisted connection modes, and schema migration through version 8.",
+          "Database profiles now remember whether they connect directly to a local database or through an SSH tunnel.",
         highlights: [
           "Local direct database connections alongside SSH-tunneled connections.",
           "Persisted connection modes in database profiles.",
-          "MySQL and PostgreSQL connection, schema, data, SQL, dump, backup, restore, and health workflows.",
-          "Local database schema migration through version 8.",
+          "Inline database cell editing and a fullscreen Database workspace since v0.1.1.",
+          "Server profile dialogs keep actions visible on shorter screens.",
         ],
       }
     : {}),

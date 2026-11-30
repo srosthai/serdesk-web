@@ -3,9 +3,9 @@ export const site = {
   tagline: "Your servers. One desktop. Full control.",
   description:
     "Manage your VPS servers from one local desktop application. Connect over SSH, monitor resources, manage services, browse files, and run commands without switching between terminals and dashboards.",
-  github: "https://github.com/srosthai/ServerDesk",
-  releases: "https://github.com/srosthai/ServerDesk/releases",
-  contact: "https://github.com/srosthai/ServerDesk/issues",
+  github: "https://github.com/jozen168/ServerDesk",
+  releases: "https://github.com/jozen168/ServerDesk/releases",
+  contact: "https://github.com/jozen168/ServerDesk/issues",
 } as const;
 
 export const primaryNav = [
