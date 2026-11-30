@@ -2,16 +2,80 @@
   "version": "0.1.3",
   "releaseDate": "2026-11-29",
   "publishedAt": "2026-11-29",
-  "status": "source-only",
-  "notesUrl": "https://github.com/srosthai/ServerDesk/releases/tag/v0.1.3",
+  "status": "published",
+  "notesUrl": "https://github.com/jozen168/ServerDesk/releases/tag/v0.1.3",
   "docsUrl": "/docs/getting-started/installation",
-  "checksumsUrl": null,
-  "summary": "Source-only publication of the database management update: local direct connections, SSH-tunneled connections, persisted connection modes, and schema migration through version 8.",
+  "checksumsUrl": "https://github.com/jozen168/ServerDesk/releases/download/v0.1.3/SHA256SUMS",
+  "summary": "Database profiles now remember whether they connect directly to a local database or through an SSH tunnel.",
   "highlights": [
     "Local direct database connections alongside SSH-tunneled connections.",
     "Persisted connection modes in database profiles.",
-    "MySQL and PostgreSQL connection, schema, data, SQL, dump, backup, restore, and health workflows.",
-    "Local database schema migration through version 8."
+    "Inline database cell editing and a fullscreen Database workspace since v0.1.1.",
+    "Server profile dialogs keep actions visible on shorter screens."
   ],
-  "assets": []
+  "assets": [
+    {
+      "id": "windows-setup",
+      "platform": "windows",
+      "architecture": "x64",
+      "format": "EXE",
+      "fileName": "ServerDesk_0.1.3_x64-setup.exe",
+      "url": "https://github.com/jozen168/ServerDesk/releases/download/v0.1.3/ServerDesk_0.1.3_x64-setup.exe",
+      "sizeBytes": 6601476,
+      "sha256": "35ca25a9b314efc671a5ae31644ac3707c176bb7e288aa49c0c3872b7bc18bf4",
+      "recommended": true
+    },
+    {
+      "id": "macos-dmg",
+      "platform": "macos",
+      "architecture": "Universal",
+      "format": "DMG",
+      "fileName": "ServerDesk_0.1.3_universal.dmg",
+      "url": "https://github.com/jozen168/ServerDesk/releases/download/v0.1.3/ServerDesk_0.1.3_universal.dmg",
+      "sizeBytes": 18772138,
+      "sha256": "e38ff218e36ca506d8b153a0ed6c4277c821e9e727964f4322549dae26f0a3e8",
+      "recommended": true
+    },
+    {
+      "id": "macos-zip",
+      "platform": "macos",
+      "architecture": "Universal",
+      "format": "App ZIP",
+      "fileName": "ServerDesk.app.zip",
+      "url": "https://github.com/jozen168/ServerDesk/releases/download/v0.1.3/ServerDesk.app.zip",
+      "sizeBytes": 17608944,
+      "sha256": "77c5e87c6c3c4e67ce25bc7bdbbbaf4de3fae155daad748ef2b484b728c48d4a"
+    },
+    {
+      "id": "linux-appimage",
+      "platform": "linux",
+      "architecture": "amd64",
+      "format": "AppImage",
+      "fileName": "ServerDesk_0.1.3_amd64.AppImage",
+      "url": "https://github.com/jozen168/ServerDesk/releases/download/v0.1.3/ServerDesk_0.1.3_amd64.AppImage",
+      "sizeBytes": 87988728,
+      "sha256": "e04de85b4790fe3094e1f2d0c87d34a406da58bcc1214e3840d5b932cf8370b4",
+      "recommended": true
+    },
+    {
+      "id": "linux-deb",
+      "platform": "linux",
+      "architecture": "amd64",
+      "format": "DEB",
+      "fileName": "ServerDesk_0.1.3_amd64.deb",
+      "url": "https://github.com/jozen168/ServerDesk/releases/download/v0.1.3/ServerDesk_0.1.3_amd64.deb",
+      "sizeBytes": 10162082,
+      "sha256": "9bb21dedc047b4ba73f31a448ec5db9a814d896f5fcda984dd818c5be711dc53"
+    },
+    {
+      "id": "linux-rpm",
+      "platform": "linux",
+      "architecture": "x86_64",
+      "format": "RPM",
+      "fileName": "ServerDesk-0.1.3-1.x86_64.rpm",
+      "url": "https://github.com/jozen168/ServerDesk/releases/download/v0.1.3/ServerDesk-0.1.3-1.x86_64.rpm",
+      "sizeBytes": 10168052,
+      "sha256": "7f6e38b1ee35f970a8c39a9d013db30e3162f8882f21da5142301b015c92b289"
+    }
+  ]
 }

@@ -52,8 +52,22 @@ chmod +x <downloaded-package>.AppImage
 
 ## Command-line install
 
-The current release publishes Linux packages directly from the [Download page](/download).
-Command-line installer scripts are documented here when the current GitHub release includes them.
+Download and review the installer script before running it. The scripts verify the package
+against the release's `SHA256SUMS` file.
+
+### Linux and macOS
+
+```bash
+curl -fsSLO https://github.com/jozen168/ServerDesk/releases/download/v0.1.3/install.sh
+bash install.sh --version v0.1.3
+```
+
+### Windows PowerShell
+
+```powershell
+Invoke-WebRequest -Uri https://github.com/jozen168/ServerDesk/releases/download/v0.1.3/install.ps1 -OutFile install.ps1
+powershell -ExecutionPolicy Bypass -File .\install.ps1 -Version v0.1.3
+```
 
 ## Updates
 
