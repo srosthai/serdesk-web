@@ -65,4 +65,4 @@ Open an issue with:
 - The exact error label or message.
 - The step that differed from this guide.
 
-Use the [GitHub issue tracker](https://github.com/srosthai/ServerDesk/issues) for reports.
+Use the [GitHub issue tracker](https://github.com/jozen168/ServerDesk/issues) for reports.

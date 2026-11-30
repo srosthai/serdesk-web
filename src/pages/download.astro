@@ -6,11 +6,28 @@ import DownloadPlatforms from "../components/download/DownloadPlatforms";
 import ReleaseSummary from "../components/download/ReleaseSummary.astro";
 import PackageList from "../components/download/PackageList.astro";
 import EndCta from "../components/marketing/EndCta.astro";
-import { latestRelease } from "../data/releases";
-import { site } from "../data/site";
+import { latestRelease, platformMeta } from "../data/releases";
 
-const checksumsHref =
-  latestRelease.status !== "draft" ? latestRelease.checksumsUrl : site.releases;
+const checksumsHref = latestRelease.checksumsUrl;
+const releaseLabel =
+  latestRelease.status === "source-only"
+    ? "source-only release"
+    : latestRelease.status === "published"
+      ? "current release"
+      : "pre-release";
+const availablePlatforms = platformMeta
+  .filter((platform) => latestRelease.assets.some((asset) => asset.platform === platform.id))
+  .map((platform) => platform.name);
+const availabilityText =
+  latestRelease.status === "source-only"
+    ? "No packaged installers are available for this publication"
+    : availablePlatforms.length === platformMeta.length
+    ? "It is available now for Windows, macOS, and Linux"
+    : `It currently has ${availablePlatforms.join(", ")} packages available`;
+const pageDescription =
+  latestRelease.status === "source-only"
+    ? `ServerDesk v${latestRelease.version} is a published source-only release. Packaged installers, checksums, updater artifacts, and latest.json are not available yet.`
+    : `Download ServerDesk v${latestRelease.version} for Windows, macOS, or Linux. Browse published package files, sizes, and SHA-256 checksums.`;
 
 const installNotes = [
   {
@@ -26,41 +43,45 @@ const installNotes = [
   {
     title: "Check what you download",
     description:
-      "Every package includes a SHA-256 checksum. Compare it before installing, especially when a release is mirrored elsewhere.",
+      "Published packages include a SHA-256 checksum. Compare it before installing, especially when a release is mirrored elsewhere.",
   },
 ];
 
-const fileGuide = [
-  {
-    platform: "Windows",
-    recommendation: "Use the per-user EXE installer.",
-    detail: "No administrator account is required.",
-  },
-  {
-    platform: "macOS",
-    recommendation: "Use the universal DMG.",
-    detail: "It contains the app for Intel and Apple silicon.",
-  },
-  {
-    platform: "Linux",
-    recommendation: "Use AppImage for a portable build.",
-    detail: "Choose DEB for Debian or Ubuntu, RPM for Fedora.",
-  },
-];
+const fileGuide =
+  latestRelease.status === "source-only"
+    ? platformMeta.map((platform) => ({
+        platform: platform.name,
+        recommendation: "No installer published for this release.",
+        detail: "A packaged release will add the verified download options here.",
+      }))
+    : [
+        {
+          platform: "Windows",
+          recommendation: "Use the per-user EXE installer.",
+          detail: "No administrator account is required.",
+        },
+        {
+          platform: "macOS",
+          recommendation: "Use the universal DMG.",
+          detail: "It contains the app for Intel and Apple silicon.",
+        },
+        {
+          platform: "Linux",
+          recommendation: "Use AppImage for a portable build.",
+          detail: "Choose DEB for Debian or Ubuntu, RPM for Fedora.",
+        },
+      ];
 ---
 
-<BaseLayout
-  title="Download"
-  description="Download the ServerDesk v0.1.0 pre-release for Windows, macOS, or Linux. Browse package files, sizes, and SHA-256 checksums."
->
+<BaseLayout title="Download" description={pageDescription}>
   <section class="relative overflow-hidden border-b border-rule">
     <Container class="relative z-10 pb-12 pt-14 md:pb-16 md:pt-20">
       <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.72fr)] lg:items-end lg:gap-16">
         <div>
           <h1 class="page-title">Download ServerDesk.</h1>
           <p class="lede mt-5 max-w-[52ch]">
-            Choose the desktop build for your computer. The v0.1.0 pre-release is available
-            now for Windows, macOS, and Linux.
+            Choose the desktop build for your computer. v{latestRelease.version} is the {releaseLabel}.
+            {" "}{availabilityText}.
           </p>
 
           <div class="mt-8 flex flex-wrap gap-3">
@@ -89,7 +110,7 @@ const fileGuide = [
         <ScrollRevealHeading text="Choose your platform." />
         <p class="lede mt-5">
           Platform detection is only a convenience. Windows, macOS, and Linux choices always stay
-          visible, and every package belongs to the same release.
+          visible. Download links appear only for packages published in this release.
         </p>
       </div>
 
@@ -98,12 +119,56 @@ const fileGuide = [
       </div>
 
       <p class="mt-6 max-w-[72ch] text-[0.875rem] leading-6 text-graphite">
-        {
-          latestRelease.status === "draft"
-            ? "The v0.1.0 packages are built and awaiting publication. Until then, GitHub Releases is the source of truth."
-            : "v0.1.0 is a pre-release. Download links go directly to the GitHub release assets."
-        }
+        {latestRelease.status === "source-only"
+          ? `v${latestRelease.version} is a published source-only release. No installer, checksum, updater artifact, or latest.json link is published.`
+          : latestRelease.status === "draft"
+            ? `The v${latestRelease.version} packages are built and awaiting publication. Until then, GitHub Releases is the source of truth.`
+            : `v${latestRelease.version} is the ${releaseLabel}. Download links go directly to the GitHub release assets.`}
       </p>
+    </Container>
+  </section>
+
+  <section id="command-line" class="section-space scroll-mt-24 border-b border-rule">
+    <Container>
+      <div class="max-w-[720px]">
+        <ScrollRevealHeading text="Install the published packages." />
+        <p class="lede mt-5">
+          {latestRelease.status === "source-only"
+            ? "This publication contains source only. Packaged installers will be linked here when a packaged release is published."
+            : "This release publishes Linux packages directly. Choose AppImage for a portable build, DEB for Debian or Ubuntu, or RPM for Fedora from the platform cards above."}
+        </p>
+      </div>
+
+      <p class="mt-6 max-w-[76ch] text-[0.875rem] leading-6 text-graphite">
+        {latestRelease.status === "source-only"
+          ? "Do not use this source-only publication as an installer download."
+          : "Linux installs the AppImage to ~/.local/bin/serverdesk. DEB and RPM packages use the normal package-manager installation flow."}
+      </p>
+    </Container>
+  </section>
+
+  <section id="updates" class="section-space scroll-mt-24 border-b border-rule">
+    <Container>
+      <div class="grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
+        <div>
+          <ScrollRevealHeading text="Updates arrive in the app." />
+          <p class="lede mt-5">
+            ServerDesk checks for a new signed release when it starts and from Settings. Updates
+            are verified before installation.
+          </p>
+        </div>
+        <div class="space-y-4 border-t border-rule pt-5 text-[0.9375rem] leading-7 text-graphite">
+          <p>
+            AppImage, Windows NSIS, and signed macOS builds update in place. DEB and RPM installs
+            show the available version and link to the package download instead of replacing
+            package-manager files.
+          </p>
+          <p>
+            Windows and macOS builds are currently unsigned. SmartScreen or Gatekeeper may ask for
+            confirmation; signed releases are the long-term distribution path.
+          </p>
+        </div>
+      </div>
     </Container>
   </section>
 
@@ -158,14 +223,24 @@ const fileGuide = [
             Verify your download.
           </h2>
           <p class="mt-4 max-w-[52ch] text-[0.9375rem] leading-7 text-graphite">
-            Compare the file checksum with the value in the package list. The
-            <a href={checksumsHref} target="_blank" rel="noreferrer" class="text-link"> SHA-256 checksums</a>
-            are the source of truth.
+            {checksumsHref ? (
+              <>
+                Compare the file checksum with the value in the package list. The
+                <a href={checksumsHref} target="_blank" rel="noreferrer" class="text-link"> SHA-256 checksums</a>
+                are the source of truth.
+              </>
+            ) : (
+              "This source-only release has no installer or SHA-256 checksum to verify."
+            )}
           </p>
-          <pre class="mt-5 overflow-x-auto rounded-[10px] bg-band p-4 text-[0.875rem] leading-6 text-band-foreground"><code>sha256sum ServerDesk_0.1.0_x64-setup.exe</code></pre>
-          <p class="mt-3 font-mono text-[0.875rem] leading-5 text-graphite">
-            Use the matching file name for your platform.
-          </p>
+          {checksumsHref ? (
+            <>
+              <pre class="mt-5 overflow-x-auto rounded-[10px] bg-band p-4 text-[0.875rem] leading-6 text-band-foreground"><code>sha256sum &lt;downloaded-file&gt;</code></pre>
+              <p class="mt-3 font-mono text-[0.875rem] leading-5 text-graphite">
+                Use the matching file name for your platform.
+              </p>
+            </>
+          ) : null}
         </div>
       </div>
     </Container>

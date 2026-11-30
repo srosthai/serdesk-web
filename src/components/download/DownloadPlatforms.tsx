@@ -38,7 +38,7 @@ function primaryAsset(assets: ReleaseAsset[]) {
 
 export default function DownloadPlatforms({ release }: Props) {
   const [detected, setDetected] = useState<PlatformId | null>(null);
-  const isAvailable = release.status !== "draft";
+  const isAvailable = release.assets.length > 0;
 
   useEffect(() => {
     setDetected(detectPlatform());
@@ -111,7 +111,23 @@ export default function DownloadPlatforms({ release }: Props) {
                     )}
                     <p className="mt-2 text-[0.875rem] text-graphite">{formatBytes(primary.sizeBytes)}</p>
                   </>
-                ) : null}
+                ) : (
+                  <div className="rounded-[10px] border border-rule bg-band px-4 py-3">
+                    <p className="font-mono text-[0.875rem] leading-5 text-band-foreground/70">
+                      {release.status === "source-only"
+                        ? "No installer is published for this release."
+                        : "No build published for this platform yet."}
+                    </p>
+                    <a
+                      href={release.notesUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-2 inline-flex text-[0.875rem] text-band-foreground underline decoration-band-foreground/30 underline-offset-4 hover:decoration-band-foreground"
+                    >
+                      Check GitHub Releases
+                    </a>
+                  </div>
+                )}
 
                 {secondary.length > 0 ? (
                   <details className="mt-4 border-t border-rule pt-3">

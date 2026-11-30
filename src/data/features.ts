@@ -81,6 +81,26 @@ export const features: Feature[] = [
     featured: false,
   },
   {
+    id: "database-manager",
+    name: "Database Manager",
+    description:
+      "Work with MySQL and PostgreSQL through either a local direct connection or an SSH tunnel, with the selected connection mode persisted in each profile.",
+    detail:
+      "Persisted profiles support local direct and SSH-tunneled connections. Browse databases and schemas, edit structure and rows, run SQL, move CSV or SQL dumps, review health, and migrate the local database schema through version 8.",
+    status: "available",
+    featured: true,
+  },
+  {
+    id: "auto-updates",
+    name: "Signed automatic updates",
+    description:
+      "ServerDesk detects new releases and verifies signed updates before installing them from inside the app.",
+    detail:
+      "Checks run on launch and from Settings. AppImage, Windows NSIS, and signed macOS builds update in place. DEB and RPM installs link to the release download instead of replacing package-manager files.",
+    status: "available",
+    featured: true,
+  },
+  {
     id: "logs-history",
     name: "Logs and history",
     description:
